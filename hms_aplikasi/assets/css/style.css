@@ -1,0 +1,182 @@
+/* assets/css/style.css (Revisi Final untuk Jarak Rapat, Font Profesional, dan Lebar Sidebar 300px) */
+
+/* Import Font Poppins (Font modern) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* Global Reset & Base Variables */
+:root {
+    --primary-color: #f39c12; /* Gold/Orange */
+    --secondary-color: #2c3e50; /* Navy Blue */
+    --danger-color: #e74c3c; /* Red */
+    --success-color: #16a085; /* Teal Green */
+    --bg-light: #f7f9fc; /* Background sangat soft */
+    --text-dark: #2c3e50;
+    --text-light: #ecf0f1;
+    --sidebar-bg: var(--secondary-color);
+    --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif; /* Pake Poppins di semua elemen */
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+/* ========================================================= */
+/* SIDEBAR STYLING (Untuk konsistensi) */
+/* ========================================================= */
+.sidebar {
+    width: 300px; /* Lebar sidebar 300px */
+    background-color: var(--sidebar-bg);
+    color: var(--text-light);
+    padding: 20px 0;
+    position: fixed;
+    height: 100%;
+    overflow-y: auto;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+}
+.sidebar-header {
+    text-align: center;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #34495e;
+    margin-bottom: 20px;
+}
+.sidebar-header h2 { margin: 0; font-size: 1.6em; color: var(--primary-color); }
+
+.user-info { padding: 0 20px 15px; border-bottom: 1px solid #34495e; margin-bottom: 15px; }
+.user-info h3 { margin: 0; font-size: 1.2em; font-weight: 600; }
+.user-role { font-size: 0.9em; color: #f1c40f; }
+
+.nav-links { list-style: none; padding: 0; margin: 0; }
+.nav-links .nav-title {
+    color: #7f8c8d;
+    font-size: 0.9em;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    margin-top: 20px;
+    margin-bottom: 5px;
+    display: block;
+    font-weight: 600;
+}
+.nav-links a {
+    display: block;
+    padding: 14px 20px; /* Padding besar */
+    color: var(--text-light);
+    font-size: 1.1em; /* Font besar */
+    transition: background-color 0.2s;
+}
+.nav-links a:hover { 
+    background-color: #34495e; 
+    color: white;
+}
+.nav-links .logout-link {
+    background-color: var(--danger-color);
+    margin: 15px 10px 10px;
+    text-align: center;
+    border-radius: 4px;
+    padding: 10px 20px;
+}
+.nav-links .logout-link:hover {
+    background-color: #a33226;
+}
+
+
+/* ========================================================= */
+/* MAIN CONTENT (MEMPERBAIKI JARAK RAPAT - FINAL FIX) */
+/* ========================================================= */
+.main-content { 
+    margin-left: 300px; /* <--- FIX: Margin 300px agar tidak tertutup sidebar baru */
+    padding: 30px; /* Jarak rapat dan profesional */
+    min-height: 100vh;
+}
+.main-content h1 {
+    color: var(--text-dark);
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+/* ========================================================= */
+/* FORM & TABLE STYLING (Profesional Look) */
+/* ========================================================= */
+.card-base, .form-section {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: 25px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th {
+    background-color: #f1f1f1;
+    color: var(--secondary-color);
+    font-weight: 600;
+    padding: 14px 12px;
+    text-align: left;
+    text-transform: uppercase;
+    font-size: 0.9em;
+}
+td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    font-size: 0.95em;
+}
+tr:nth-child(even) {
+    background-color: #fafafa;
+}
+tr:hover {
+    background-color: #f0f8ff;
+}
+
+.btn-submit {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+.btn-submit:hover {
+    background-color: #e09311;
+}
+
+/* Alert Messages (Success/Error) */
+.message {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+.message.success {
+    background-color: #e6f7ee;
+    color: #008744;
+    border: 1px solid #b3e3c5;
+}
+.message.error {
+    background-color: #fcebeb;
+    color: #c0392b;
+    border: 1px solid #f5b7b7;
+}
